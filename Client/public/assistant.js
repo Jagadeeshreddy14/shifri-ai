@@ -124,7 +124,8 @@
 
     const loadAssistant = async () => {
         try {
-            const res = await fetch(`http://localhost:8000/api/assistant/config/${userId}`)
+            const baseUrl = window.location.hostname === "localhost" ? "http://localhost:8000" : "https://shifri-ai.onrender.com";
+const res = await fetch(`${baseUrl}/api/assistant/config/${userId}`);
 
             const data = await res.json()
 
@@ -284,7 +285,8 @@
                 status.innerText = "Thinking...";
                 
 
-                const res = await fetch("http://localhost:8000/api/assistant/ask" , {
+                const baseUrl = window.location.hostname === "localhost" ? "http://localhost:8000" : "https://shifri-ai.onrender.com";
+                const res = await fetch(`${baseUrl}/api/assistant/ask`, {
                     method:"POST",
                     headers:{
                         "Content-Type":
