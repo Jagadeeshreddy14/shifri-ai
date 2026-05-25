@@ -5,6 +5,14 @@
 
     const script = document.currentScript;
 
+const clientBase = window.location.hostname === "localhost"
+  ? "http://localhost:5173"
+  : "https://shifri-ai-1.onrender.com";
+
+const apiBase = window.location.hostname === "localhost"
+  ? "http://localhost:8000"
+  : "https://shifri-ai.onrender.com";
+
     const userId = script?.dataset?.userId
 
     const theme = "dark"
@@ -18,7 +26,7 @@
 
     link.rel = "stylesheet"
 
-    link.href = "http://localhost:5173/assistant.css"
+    link.href = `${clientBase}/assistant.css`;
 
     document.head.appendChild(link)
 
@@ -83,7 +91,7 @@
             <button class="shifra-mic">
 
                <img 
-               src="http://localhost:5173/mic.svg"
+               src="${clientBase}/mic.svg"
                alt="mic"
                class="shifra-mic-icon"/>
             </button>
@@ -102,7 +110,7 @@
 
     button.innerHTML = `
     <img 
-    src="http://localhost:5173/logo.png"
+    src="${clientBase}/logo.png"
     alt="logo"
     />`;
     document.body.appendChild(button)
@@ -124,7 +132,7 @@
 
     const loadAssistant = async () => {
         try {
-            const baseUrl = window.location.hostname === "localhost" ? "http://localhost:8000" : "https://shifri-ai.onrender.com";
+            const baseUrl = apiBase;
 const res = await fetch(`${baseUrl}/api/assistant/config/${userId}`);
 
             const data = await res.json()
@@ -285,7 +293,7 @@ const res = await fetch(`${baseUrl}/api/assistant/config/${userId}`);
                 status.innerText = "Thinking...";
                 
 
-                const baseUrl = window.location.hostname === "localhost" ? "http://localhost:8000" : "https://shifri-ai.onrender.com";
+                const baseUrl = apiBase;
                 const res = await fetch(`${baseUrl}/api/assistant/ask`, {
                     method:"POST",
                     headers:{

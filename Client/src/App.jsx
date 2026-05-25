@@ -12,7 +12,10 @@ export const ServerUrl =
   window.location.hostname === "localhost"
     ? "http://localhost:8000"
     : "https://shifri-ai.onrender.com";
-export const CLIENT_URL = "http://localhost:5173"
+export const CLIENT_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:5173"
+    : "https://shifri-ai-1.onrender.com";
 function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
